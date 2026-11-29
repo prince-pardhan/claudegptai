@@ -1,11 +1,12 @@
 "use client";
 
 import "@mantine/core/styles.css";
-import { useId } from "react";
+import { useId, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   Container,
   MantineProvider,
+  Menu,
   SimpleGrid,
   Text,
   Title,
@@ -15,20 +16,26 @@ import {
 import {
   IconArrowRight,
   IconBolt,
-  IconBrain,
   IconBrandOpenai,
-  IconChevronsLeft,
-  IconChevronsRight,
+  IconCheck,
+  IconChevronDown,
   IconCloud,
+  IconCrown,
   IconDiamond,
+  IconGift,
+  IconHeadset,
   IconHeart,
-  IconHexagonLetterC,
-  IconMessageDots,
-  IconNetwork,
+  IconHome,
+  IconInfinity,
+  IconLayoutGrid,
+  IconMail,
+  IconMoon,
+  IconPlayerPlayFilled,
   IconRocket,
+  IconSearch,
   IconShieldCheck,
   IconStar,
-  IconWorld,
+  IconSun,
 } from "@tabler/icons-react";
 
 const theme = createTheme({
@@ -36,8 +43,10 @@ const theme = createTheme({
   headings: { fontFamily: "Poppins, system-ui, sans-serif" },
 });
 
+// Watch Demo ka link yahan daal dena
+const DEMO_URL = "#tools";
+
 /* ===================== LOGOS ===================== */
-// 1. Lumexaz Logo (Same as before)
 function LumexazLogo({ size = "100%" }: { size?: number | string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -66,7 +75,6 @@ function LumexazLogo({ size = "100%" }: { size?: number | string }) {
   );
 }
 
-// 2. Lumexaz Base44 Logo (A unique variation for the second app)
 function LumexazBaseLogo({ size = "100%" }: { size?: number | string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -84,7 +92,6 @@ function LumexazBaseLogo({ size = "100%" }: { size?: number | string }) {
   );
 }
 
-// 3. Jarvis AI Logo
 function JarvisLogo({ size = "100%" }: { size?: number | string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -103,14 +110,12 @@ function JarvisLogo({ size = "100%" }: { size?: number | string }) {
   );
 }
 
-// 4. CloudGPT AI Logo
-function CloudGPTLogo({ size = "100%", bare = false }: { size?: number | string; bare?: boolean }) {
-  if (bare) return <IconCloud size={size} color="#0f766e" stroke={2} />;
+function CloudGPTLogo({ size = "100%" }: { size?: number | string }) {
   return (
     <div
       style={{
-        width: "100%",
-        height: "100%",
+        width: size,
+        height: size,
         borderRadius: "50%",
         background: "linear-gradient(145deg,#14b8a6,#0f766e)",
         display: "grid",
@@ -118,388 +123,693 @@ function CloudGPTLogo({ size = "100%", bare = false }: { size?: number | string;
         boxShadow: "0 10px 30px -8px rgba(20,184,166,0.6)",
       }}
     >
-      <IconCloud size="65%" color="#fff" stroke={1.8} />
+      <IconCloud size="62%" color="#fff" stroke={1.8} />
     </div>
   );
 }
 
-/* ===================== DATA ===================== */
-type Chip = { icon: ReactNode; label: string };
+/* ===================== ROBOT (hero illustration) ===================== */
+function Robot() {
+  return (
+    <svg viewBox="0 0 600 440" width="100%" style={{ display: "block" }}>
+      <defs>
+        <radialGradient id="rg-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#22d3ee" stopOpacity=".45" />
+          <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="rg-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#c7d2fe" />
+        </linearGradient>
+        <linearGradient id="rg-desk" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#1e1b6b" />
+          <stop offset="0.5" stopColor="#6d28d9" />
+          <stop offset="1" stopColor="#1d4ed8" />
+        </linearGradient>
+        <filter id="rg-f" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="#22d3ee" />
+        </filter>
+      </defs>
 
+      {/* desk */}
+      <ellipse cx="300" cy="402" rx="285" ry="26" fill="url(#rg-desk)" opacity=".9" />
+      <circle cx="252" cy="92" r="120" fill="url(#rg-glow)" />
+
+      {/* circuit lines */}
+      <g stroke="#22d3ee" strokeWidth="2.5" fill="none" opacity=".85">
+        <path d="M205 70 H150 V40 H110" />
+        <path d="M205 95 H130 V120 H90" />
+        <path d="M205 120 H160 V165" />
+        <path d="M252 45 V10" />
+        <path d="M278 45 V20 H322" />
+        <path d="M300 70 H350 V40" />
+        <path d="M300 100 H340 V135" />
+      </g>
+      <g fill="#22d3ee">
+        <circle cx="110" cy="40" r="5" />
+        <circle cx="90" cy="120" r="5" />
+        <circle cx="160" cy="165" r="5" />
+        <circle cx="252" cy="10" r="5" />
+        <circle cx="322" cy="20" r="5" />
+        <circle cx="350" cy="40" r="5" />
+        <circle cx="340" cy="135" r="5" />
+      </g>
+
+      {/* AI chip */}
+      <rect x="205" y="45" width="95" height="95" rx="16" fill="#071447" stroke="#22d3ee" strokeWidth="3.5" filter="url(#rg-f)" />
+      <rect x="215" y="55" width="75" height="75" rx="10" fill="none" stroke="#38bdf8" strokeWidth="1.5" opacity=".6" />
+      <text x="252" y="112" fontSize="52" fontWeight="800" fill="#fff" textAnchor="middle" fontFamily="Poppins, sans-serif">
+        AI
+      </text>
+
+      {/* laptop */}
+      <polygon points="60,330 215,262 300,290 150,372" fill="#2b2f5c" stroke="#6366f1" strokeWidth="2" />
+      <polygon points="150,372 300,290 380,318 235,392" fill="#1a1d45" stroke="#4f46e5" strokeWidth="1.5" />
+      <circle cx="176" cy="318" r="22" fill="none" stroke="#e5e7ff" strokeWidth="4" />
+      <circle cx="176" cy="318" r="8" fill="#e5e7ff" />
+
+      {/* body */}
+      <path d="M300 255 C300 205 455 205 472 255 L492 365 C440 395 335 395 292 365 Z" fill="url(#rg-body)" />
+      <circle cx="388" cy="305" r="24" fill="none" stroke="#3b82f6" strokeWidth="5" />
+      <circle cx="388" cy="305" r="9" fill="#3b82f6" />
+
+      {/* pointing arm */}
+      <path d="M322 255 C292 232 276 196 268 165" stroke="#e0e7ff" strokeWidth="26" strokeLinecap="round" fill="none" />
+      <circle cx="266" cy="152" r="17" fill="#fff" />
+
+      {/* headphones band + head */}
+      <path d="M300 160 C300 70 470 70 470 160" stroke="#e0e7ff" strokeWidth="9" fill="none" />
+      <rect x="300" y="100" width="170" height="135" rx="62" fill="url(#rg-body)" />
+      <rect x="316" y="122" width="138" height="88" rx="40" fill="#070b2a" />
+      <path d="M338 180 q16 -26 32 0" stroke="#22d3ee" strokeWidth="10" strokeLinecap="round" fill="none" filter="url(#rg-f)" />
+      <path d="M400 180 q16 -26 32 0" stroke="#22d3ee" strokeWidth="10" strokeLinecap="round" fill="none" filter="url(#rg-f)" />
+      <path d="M368 194 q17 14 34 0" stroke="#22d3ee" strokeWidth="5" strokeLinecap="round" fill="none" />
+      <circle cx="298" cy="172" r="25" fill="#1d4ed8" stroke="#22d3ee" strokeWidth="4" />
+      <circle cx="472" cy="172" r="25" fill="#1d4ed8" stroke="#22d3ee" strokeWidth="4" />
+
+      {/* plant */}
+      <path d="M500 392 L510 342 H552 L562 392 Z" fill="#f1f5ff" />
+      <path d="M531 342 C500 302 490 272 505 252 C530 272 536 302 531 342 Z" fill="#22c55e" />
+      <path d="M531 342 C541 292 571 272 591 267 C586 302 561 332 531 342 Z" fill="#16a34a" />
+      <path d="M531 342 C526 297 546 257 561 237 C576 272 561 312 531 342 Z" fill="#4ade80" />
+    </svg>
+  );
+}
+
+/* ===================== DATA ===================== */
 type AICard = {
   id: string;
+  name: string;
   title: ReactNode;
-  italic?: boolean;
   tagline: string;
   desc: string;
+  keywords: string;
   logo: ReactNode;
-  btnLogo: ReactNode;
-  chips: Chip[];
+  bigLogo: ReactNode;
   href: string;
   vars: Record<string, string>;
 };
 
-const ic = 18;
-
 const cards: AICard[] = [
   {
     id: "lumexaz-ai",
+    name: "Lumexaz",
     title: (
       <>
-        Lumex<span className="g-blue">az</span>
+        Lumex<span className="g-purple">az</span>
       </>
     ),
-    italic: true,
     tagline: "Think Smart. Build More.",
-    desc: "A next-gen AI assistant for coding, content and creativity.",
-    logo: <LumexazLogo />,
-    btnLogo: <LumexazLogo size={26} />,
-    chips: [
-      { icon: <IconBolt size={ic} color="#3b82f6" fill="#3b82f6" />, label: "Fast" },
-      { icon: <IconShieldCheck size={ic} color="#22c55e" />, label: "Secure" },
-      { icon: <IconRocket size={ic} color="#fb923c" />, label: "Smart" },
-    ],
-    href: "https://lumexaz.ai.studio/", // Updated URL
+    desc: "Next-gen AI assistant for coding, content and creativity.",
+    keywords: "lumexaz assistant coding content chatbot code",
+    logo: <LumexazLogo size={50} />,
+    bigLogo: <LumexazLogo size={84} />,
+    href: "https://lumexaz.ai.studio/",
     vars: {
-      "--border": "linear-gradient(135deg,#a855f7,#3b82f6 45%,#22d3ee)",
-      "--bg": "linear-gradient(135deg,rgba(60,40,170,.55),rgba(10,14,55,.92) 70%)",
-      "--glow": "rgba(99,102,241,.55)",
-      "--shine": "rgba(168,85,247,.28)",
-      "--btn": "linear-gradient(90deg,#e0e7ff,#c4b5fd)",
-      "--btn-text": "#1e1b4b",
+      "--bg": "linear-gradient(135deg,#fde4f3,#e6dcff)",
+      "--bd": "#efc8ec",
+      "--sh": "rgba(168,85,247,.55)",
+      "--btn": "linear-gradient(90deg,#7c3aed,#c026d3)",
     },
   },
   {
     id: "lumexaz-base",
+    name: "Lumexaz 2",
     title: (
       <>
-        Lumex<span className="g-green">az</span>
+        Lumex<span className="g-green">az</span> 2
       </>
     ),
-    italic: true,
     tagline: "Next Level AI. Seamlessly.",
     desc: "Experience the next iteration of the Lumexaz engine.",
-    logo: <LumexazBaseLogo />,
-    btnLogo: <LumexazBaseLogo size={26} />,
-    chips: [
-      { icon: <IconNetwork size={ic} color="#38bdf8" />, label: "Connected" },
-      { icon: <IconBolt size={ic} color="#facc15" fill="#facc15" />, label: "Fast" },
-      { icon: <IconRocket size={ic} color="#2dd4bf" />, label: "Advanced" },
-    ],
-    href: "https://lumexaz.base44.app/", // Updated URL
+    keywords: "lumexaz base44 engine advanced connected",
+    logo: <LumexazBaseLogo size={50} />,
+    bigLogo: <LumexazBaseLogo size={84} />,
+    href: "https://lumexaz.base44.app/",
     vars: {
-      "--border": "linear-gradient(135deg,#10b981,#06b6d4 50%,#3b82f6)",
-      "--bg": "linear-gradient(135deg,rgba(8,100,80,.5),rgba(10,24,64,.92) 70%)",
-      "--glow": "rgba(20,184,166,.45)",
-      "--shine": "rgba(59,130,246,.28)",
-      "--btn": "linear-gradient(90deg,#f1f5ff,#c7d2fe)",
-      "--btn-text": "#1e1b4b",
+      "--bg": "linear-gradient(135deg,#d9fbe8,#cdf1f6)",
+      "--bd": "#b5ecd2",
+      "--sh": "rgba(16,185,129,.5)",
+      "--btn": "linear-gradient(90deg,#059669,#10b981)",
     },
   },
   {
     id: "jarvis",
+    name: "Jarvis AI",
     title: (
       <>
-        Jarvis<span className="g-orange">AI</span>
+        Jarvis <span className="g-orange">AI</span>
       </>
     ),
     tagline: "Your Personal AI Assistant.",
-    desc: "Advanced AI to automate tasks, analyze data and more.",
-    logo: <JarvisLogo />,
-    btnLogo: <JarvisLogo size={24} />,
-    chips: [
-      { icon: <IconBrain size={ic} color="#f472b6" />, label: "Genius" },
-      { icon: <IconBolt size={ic} color="#facc15" fill="#facc15" />, label: "Hyper" },
-      { icon: <IconStar size={ic} color="#facc15" fill="#facc15" />, label: "Elite" },
-    ],
-    href: "https://jarvisai-18.base44.app/", // Updated URL
+    desc: "Automate tasks, analyze data and get more done.",
+    keywords: "jarvis personal assistant automate data analysis",
+    logo: <JarvisLogo size={50} />,
+    bigLogo: <JarvisLogo size={84} />,
+    href: "https://jarvisai-18.base44.app/",
     vars: {
-      "--border": "linear-gradient(135deg,#f97316,#ef4444 50%,#d946ef)",
-      "--bg": "linear-gradient(135deg,rgba(150,55,10,.6),rgba(28,12,22,.93) 70%)",
-      "--glow": "rgba(249,115,22,.5)",
-      "--shine": "rgba(217,70,239,.25)",
-      "--btn": "linear-gradient(90deg,#fde8ef,#e9d5ff)",
-      "--btn-text": "#3b0a2e",
+      "--bg": "linear-gradient(135deg,#ffe8d2,#ffd9d2)",
+      "--bd": "#ffd0b0",
+      "--sh": "rgba(249,115,22,.5)",
+      "--btn": "linear-gradient(90deg,#f97316,#ef4444)",
     },
   },
   {
     id: "cloudgpt",
+    name: "CloudGPT AI",
     title: (
       <>
-        Cloud<span className="g-green">GPT</span> AI
+        Cloud<span className="g-blue">GPT</span> AI
       </>
     ),
     tagline: "Powering The Cloud Revolution.",
     desc: "Your intelligent cloud-based AI companion for any task.",
-    logo: <CloudGPTLogo />,
-    btnLogo: <CloudGPTLogo size={24} bare />,
-    chips: [
-      { icon: <IconMessageDots size={ic} color="#38bdf8" />, label: "Smart" },
-      { icon: <IconBolt size={ic} color="#facc15" fill="#facc15" />, label: "Cloud" },
-      { icon: <IconHeart size={ic} color="#f43f5e" fill="#f43f5e" />, label: "Helpful" },
-    ],
-    href: "https://cloudgpt-ai.ai.studio/", // Updated URL
+    keywords: "cloudgpt cloud chat gpt chatbot companion",
+    logo: <CloudGPTLogo size={50} />,
+    bigLogo: <CloudGPTLogo size={84} />,
+    href: "https://cloudgpt-ai.ai.studio/",
     vars: {
-      "--border": "linear-gradient(135deg,#14b8a6,#10b981 50%,#06b6d4)",
-      "--bg": "linear-gradient(135deg,rgba(10,110,95,.5),rgba(8,34,44,.93) 70%)",
-      "--glow": "rgba(16,185,129,.5)",
-      "--shine": "rgba(20,184,166,.28)",
-      "--btn": "linear-gradient(90deg,#a7f3d0,#5eead4)",
-      "--btn-text": "#064e3b",
+      "--bg": "linear-gradient(135deg,#d7ecff,#d3dcff)",
+      "--bd": "#bcd3ff",
+      "--sh": "rgba(59,130,246,.5)",
+      "--btn": "linear-gradient(90deg,#2563eb,#3b82f6)",
     },
   },
 ];
 
 /* ===================== CSS ===================== */
 const css = `
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&display=swap');
 
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #04050d; font-family: Poppins, system-ui, sans-serif; }
+  body { margin: 0; font-family: Poppins, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  a { text-decoration: none; }
 
-  .page {
-    position: relative;
-    min-height: 100vh;
-    overflow: hidden;
-    color: #fff;
-    padding: 36px 0 50px;
+  .cg-page { min-height: 100vh; background: #eef0ff; color: #111827; transition: background .3s ease; }
+  .cg-page.dark { background: #080a1a; color: #fff; }
+
+  /* ---------- HERO ---------- */
+  .cg-hero {
+    position: relative; overflow: hidden; color: #fff;
+    padding-bottom: 80px; border-radius: 0 0 44px 44px;
     background:
-      radial-gradient(900px 500px at 15% 0%, rgba(88,28,200,.28), transparent 60%),
-      radial-gradient(900px 500px at 90% 0%, rgba(37,99,235,.3), transparent 60%),
-      #04050d;
+      radial-gradient(700px 420px at 12% 0%, rgba(124,58,237,.45), transparent 60%),
+      radial-gradient(800px 480px at 95% 20%, rgba(37,99,235,.55), transparent 60%),
+      radial-gradient(600px 300px at 60% 100%, rgba(139,92,246,.35), transparent 70%),
+      linear-gradient(180deg, #050722, #0a0f3d 60%, #0c1250);
+  }
+  .cg-swoosh { position: absolute; pointer-events: none; opacity: .55; }
+  .cg-swoosh.l { left: -40px; bottom: 30px; width: 520px; max-width: 60vw; }
+  .cg-swoosh.r { right: -40px; top: 120px; width: 520px; max-width: 60vw; transform: scaleX(-1); }
+
+  /* ---------- NAV ---------- */
+  .cg-nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+  .cg-logo { display: flex; align-items: center; gap: 10px; color: #fff; }
+  .cg-logo-mark {
+    width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+    background: linear-gradient(135deg,#22d3ee,#7c3aed 60%,#ec4899);
+    box-shadow: 0 0 24px -4px rgba(99,102,241,.8);
+  }
+  .cg-logo-text { font-weight: 800; font-size: 1.9rem; letter-spacing: -1px; }
+  .grad-ai { background: linear-gradient(90deg,#22d3ee,#a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .cg-menu {
+    display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+    background: rgba(8,10,50,.7); border: 1px solid rgba(99,102,241,.55);
+    box-shadow: 0 0 28px -10px rgba(99,102,241,.8);
+  }
+  .cg-nav-item {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+    color: #fff; font-weight: 600; font-size: .98rem; background: transparent; border: 0; cursor: pointer;
+    font-family: inherit; transition: background .2s ease;
+  }
+  .cg-nav-item:hover { background: rgba(255,255,255,.1); }
+  .cg-nav-item.active { background: linear-gradient(90deg,#6d28d9,#8b5cf6); box-shadow: 0 0 18px -2px rgba(139,92,246,.9); }
+
+  .cg-nav-right { display: flex; align-items: center; gap: 14px; }
+  .cg-theme {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: rgba(8,10,50,.7); border: 1px solid rgba(99,102,241,.45); color: #fbbf24;
+  }
+  .cg-getstarted {
+    display: inline-flex !important; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px;
+    background: linear-gradient(90deg,#7c3aed,#c026d3); color: #fff; font-weight: 700;
+    box-shadow: 0 10px 28px -10px rgba(192,38,211,.9); transition: transform .2s ease;
+  }
+  .cg-getstarted:hover { transform: translateY(-2px); }
+
+  /* ---------- HERO CONTENT ---------- */
+  .cg-hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr .95fr; gap: 10px; align-items: center; padding-top: 24px; }
+  .cg-badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px 6px 8px; border-radius: 999px;
+    background: rgba(59,76,200,.45); border: 1px solid rgba(99,102,241,.6); font-weight: 600; font-size: .95rem;
+  }
+  .cg-badge i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg,#f59e0b,#8b5cf6); }
+
+  .cg-title { font-weight: 900; font-style: italic; letter-spacing: -3px; line-height: 1.02; font-size: clamp(3rem, 8vw, 6rem); margin: 18px 0 10px; }
+  .cg-sub { font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.9rem); line-height: 1.25; max-width: 700px; }
+  .cg-sub em { font-style: italic; color: #facc15; border-bottom: 3px solid #facc15; border-radius: 2px; padding-bottom: 2px; }
+
+  .cg-checks { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 22px; }
+  .cg-check { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
+  .cg-check i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #22c55e; box-shadow: 0 0 14px -2px #22c55e; }
+
+  .cg-btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+  .cg-btn-primary {
+    display: inline-flex !important; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px;
+    background: linear-gradient(90deg,#7c3aed,#d946ef,#22d3ee); color: #fff; font-weight: 700; font-size: 1.1rem;
+    box-shadow: 0 12px 32px -10px rgba(217,70,239,.9); transition: transform .2s ease;
+  }
+  .cg-btn-primary:hover { transform: translateY(-3px); }
+  .cg-btn-ghost {
+    display: inline-flex !important; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px;
+    border: 2px solid rgba(255,255,255,.75); color: #fff; font-weight: 600; font-size: 1.1rem; background: rgba(0,0,0,.25);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .cg-btn-ghost:hover { transform: translateY(-3px); background: rgba(255,255,255,.1); }
+
+  .cg-visual { position: relative; }
+  .cg-think {
+    position: absolute; top: 8px; right: 0; transform: rotate(-9deg); text-align: left;
+    font-weight: 800; font-style: italic; font-size: clamp(1.1rem, 2vw, 1.8rem); line-height: 1.15;
+  }
+  .cg-think span { display: block; color: #facc15; }
+  .cg-think svg { display: block; margin-top: 2px; }
+
+  /* ---------- SEARCH ---------- */
+  .cg-search-wrap { position: relative; z-index: 6; margin-top: -34px; padding: 0 16px; }
+  .cg-search {
+    max-width: 1060px; margin: 0 auto; display: flex; align-items: center; gap: 14px;
+    background: #fff; border-radius: 999px; padding: 8px 8px 8px 26px;
+    box-shadow: 0 20px 50px -18px rgba(79,70,229,.6);
+  }
+  .cg-search input { flex: 1; min-width: 0; border: 0; outline: 0; font-family: inherit; font-size: 1rem; color: #374151; background: transparent; padding: 12px 0; }
+  .cg-search-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 999px; border: 0; cursor: pointer;
+    background: linear-gradient(90deg,#6d28d9,#7c3aed); color: #fff; font-weight: 700; font-family: inherit; font-size: 1rem;
   }
 
-  /* ---------- background decorations ---------- */
-  .wave { position: absolute; top: 0; width: min(620px, 70vw); height: 300px; pointer-events: none; }
-  .wave-left { left: 0; }
-  .wave-right { right: 0; transform: scaleX(-1); }
-  .dots {
-    position: absolute; top: 0; right: 0; width: 520px; max-width: 70vw; height: 280px; pointer-events: none;
-    background-image: radial-gradient(circle, #3b82f6 1.6px, transparent 1.9px);
-    background-size: 16px 16px;
-    -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
-    mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
-    opacity: .75;
+  /* ---------- FEATURE STRIP ---------- */
+  .cg-strip {
+    margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 22px; padding: 14px 8px;
+    background: rgba(255,255,255,.85); box-shadow: 0 12px 40px -22px rgba(79,70,229,.5);
   }
+  .cg-page.dark .cg-strip { background: rgba(255,255,255,.06); }
+  .cg-feat { display: flex; align-items: center; gap: 14px; padding: 8px 22px; border-right: 1px solid rgba(99,102,241,.25); }
+  .cg-feat:last-child { border-right: 0; }
+  .cg-feat-ico { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+  .cg-feat b { display: block; font-size: 1.05rem; }
+  .cg-feat small { color: #6b7280; font-size: .88rem; }
+  .cg-page.dark .cg-feat small { color: #a3a9c4; }
 
-  /* ---------- header ---------- */
-  .pill-badge {
-    position: relative;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 10px 26px; border-radius: 999px;
-    background: linear-gradient(90deg, rgba(76,29,149,.55), rgba(30,58,138,.55));
-    font-weight: 600; font-size: 1.05rem;
-    box-shadow: 0 0 30px -4px rgba(99,102,241,.7);
-  }
-  .pill-badge::before, .explore::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-    background: linear-gradient(90deg, #a855f7, #3b82f6, #22d3ee);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
-  }
+  /* ---------- POPULAR TOOLS ---------- */
+  .cg-pop-head { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 40px; }
+  .cg-pop-head .ln { flex: 1; max-width: 220px; height: 2px; background: linear-gradient(90deg, transparent, #7c3aed); }
+  .cg-pop-head .ln.r { background: linear-gradient(90deg, #7c3aed, transparent); }
+  .cg-pop-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 0; }
+  .cg-pop-sub { text-align: center; color: #4b5563; font-weight: 500; margin: 4px 0 24px; }
+  .cg-page.dark .cg-pop-sub { color: #a3a9c4; }
+  .g-purple { background: linear-gradient(90deg,#7c3aed,#c026d3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .g-green  { background: linear-gradient(90deg,#059669,#14b8a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .g-orange { background: linear-gradient(90deg,#f97316,#ef4444); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .g-blue   { background: linear-gradient(90deg,#2563eb,#6366f1); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  .main-title {
-    font-weight: 900; font-style: italic; letter-spacing: -2px; line-height: 1.05;
-    font-size: clamp(2.8rem, 8vw, 5.6rem); margin: 18px 0 6px; text-align: center;
-  }
-  .grad-title {
-    background: linear-gradient(90deg, #22d3ee, #3b82f6 50%, #a855f7);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .sub-title { color: #b5bad0; text-align: center; font-size: clamp(.95rem, 2vw, 1.3rem); }
-
-  .sep { display: flex; align-items: center; gap: 14px; margin: 26px auto 38px; max-width: 520px; }
-  .sep i { flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #38bdf8); }
-  .sep i:last-child { background: linear-gradient(90deg, #38bdf8, transparent); }
-
-  /* ---------- cards ---------- */
-  .ai-card {
-    position: relative; border-radius: 28px; padding: 30px 30px 26px;
-    background: var(--bg);
-    box-shadow: 0 0 0 0 transparent, 0 20px 50px -25px var(--glow);
+  .cg-card {
+    position: relative; overflow: hidden; height: 100%; min-height: 230px; border-radius: 24px; padding: 20px;
+    background: var(--bg); border: 1px solid var(--bd); color: #111827;
+    box-shadow: 0 14px 34px -18px var(--sh);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     transition: transform .3s ease, box-shadow .3s ease;
-    overflow: hidden; height: 100%;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 26px;
   }
-  .ai-card::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px;
-    background: var(--border);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  .cg-card:hover { transform: translateY(-8px); box-shadow: 0 22px 44px -16px var(--sh); }
+  .cg-card-top { display: flex; gap: 14px; align-items: flex-start; }
+  .cg-card-logo { flex: 0 0 50px; width: 50px; height: 50px; }
+  .cg-card-title { font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
+  .cg-card-tag { font-weight: 600; font-size: .86rem; color: #374151; margin-top: 4px; }
+  .cg-card-desc { margin-top: 12px; font-size: .92rem; line-height: 1.5; color: #374151; }
+  .cg-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .cg-card-big { filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
+  .cg-open {
+    display: inline-flex !important; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+    background: var(--btn); color: #fff; font-weight: 700; font-size: .92rem;
+    box-shadow: 0 8px 20px -8px var(--sh); transition: transform .2s ease, filter .2s ease;
   }
-  .ai-card::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-    background: radial-gradient(520px 260px at 100% 100%, var(--shine), transparent 65%);
+  .cg-open:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.08); }
+
+  .cg-empty { text-align: center; padding: 40px 0; color: #6b7280; font-weight: 600; }
+
+  /* ---------- CTA BANNER ---------- */
+  .cg-cta {
+    margin-top: 44px; padding: 22px 0; color: #fff;
+    background: linear-gradient(90deg,#150f5c,#3b1fa8 50%,#1d3fae);
   }
-  .ai-card:hover { transform: translateY(-8px); box-shadow: 0 0 40px -6px var(--glow), 0 25px 60px -20px var(--glow); }
-
-  .ai-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 26px; }
-  .ai-logo { flex: 0 0 130px; width: 130px; height: 130px; display: grid; place-items: center; }
-  .ai-divider { width: 1.5px; align-self: stretch; min-height: 150px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.3), transparent); }
-  .ai-info { flex: 1; min-width: 0; }
-
-  .ai-title { font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: #fff; }
-  .ai-title.italic { font-style: italic; }
-  .g-blue   { background: linear-gradient(90deg,#3b82f6,#8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .g-blue2  { background: linear-gradient(90deg,#3b82f6,#60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .g-orange { background: linear-gradient(90deg,#ff8a1f,#ff4d2e); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .g-green  { background: linear-gradient(90deg,#10e0a0,#2dd4bf); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-  .ai-tagline { margin-top: 8px; font-weight: 600; font-size: 1.12rem; color: #fff; }
-  .ai-desc { margin-top: 16px; color: #b9bfd3; font-size: 1rem; line-height: 1.55; max-width: 320px; }
-
-  .ai-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 14px;
-    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
-    font-size: .95rem; font-weight: 500; color: #e6e8f2;
+  .cg-cta-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; }
+  .cg-cta-left { display: flex; align-items: center; gap: 18px; }
+  .cg-gift { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg,#ef4444,#f97316); box-shadow: 0 10px 26px -8px rgba(239,68,68,.8); }
+  .cg-cta h3 { margin: 0; font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
+  .cg-cta p { margin: 4px 0 0; color: #d6d9f5; font-size: .98rem; }
+  .cg-yellow {
+    display: inline-flex !important; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px;
+    background: linear-gradient(90deg,#facc15,#f59e0b); color: #3b2300; font-weight: 800; font-size: 1.05rem;
+    box-shadow: 0 12px 30px -10px rgba(250,204,21,.8); transition: transform .2s ease;
   }
-  .open-btn {
-    display: inline-flex !important; align-items: center; gap: 10px;
-    padding: 13px 24px; border-radius: 16px;
-    background: var(--btn); color: var(--btn-text);
-    font-weight: 700; font-size: 1.08rem;
-    box-shadow: 0 10px 28px -10px var(--glow);
-    transition: transform .2s ease, filter .2s ease;
-    text-decoration: none;
-  }
-  .open-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.05); }
+  .cg-yellow:hover { transform: translateY(-3px); }
+  .cg-why h4 { margin: 0 0 10px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; justify-content: center; }
+  .cg-why-row { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+  .cg-why-item { display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; line-height: 1.25; }
 
-  /* ---------- footer bar ---------- */
-  .footer-bar { display: flex; align-items: center; gap: 18px; margin-top: 46px; }
-  .footer-bar .line { flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #a855f7); }
-  .footer-bar .line.r { background: linear-gradient(90deg, #38bdf8, transparent); }
-  .explore {
-    position: relative; display: inline-flex !important; align-items: center; gap: 12px;
-    padding: 13px 28px; border-radius: 999px; font-weight: 600; font-size: 1.05rem; white-space: nowrap;
-    background: rgba(40,20,90,.45); color: #fff;
-    box-shadow: 0 0 30px -6px rgba(168,85,247,.6);
-    transition: transform .2s ease;
-    text-decoration: none;
-  }
-  .explore:hover { transform: translateY(-3px); }
-  .explore::before { background: linear-gradient(90deg, #a855f7, #ec4899, #3b82f6); }
+  .cg-foot { text-align: center; padding: 18px 0 26px; font-size: .88rem; color: #6b7280; }
+  .cg-page.dark .cg-foot { color: #a3a9c4; }
 
-  /* ---------- responsive ---------- */
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 991px) {
+    .cg-menu { display: none; }
+    .cg-hero-grid { grid-template-columns: 1fr; }
+    .cg-visual { max-width: 520px; margin: 0 auto; }
+    .cg-strip { grid-template-columns: repeat(2, 1fr); gap: 6px 0; }
+    .cg-feat:nth-child(2) { border-right: 0; }
+  }
   @media (max-width: 575px) {
-    .ai-card { padding: 22px 18px 20px; border-radius: 22px; }
-    .ai-top { gap: 14px; }
-    .ai-logo { flex: 0 0 82px; width: 82px; height: 82px; }
-    .ai-divider { min-height: 110px; }
-    .ai-desc { font-size: .9rem; }
-    .ai-tagline { font-size: 1rem; }
-    .ai-bottom { flex-direction: column; align-items: stretch; }
-    .open-btn { justify-content: center; }
-    .footer-bar .line, .footer-bar .chev { display: none; }
-    .footer-bar { justify-content: center; }
+    .cg-logo-text { font-size: 1.4rem; }
+    .cg-logo-mark { width: 40px; height: 40px; }
+    .cg-theme { display: none; }
+    .cg-getstarted { padding: 10px 16px; font-size: .9rem; }
+    .cg-title { letter-spacing: -1.5px; }
+    .cg-think { display: none; }
+    .cg-btn-primary, .cg-btn-ghost { padding: 13px 22px; font-size: 1rem; }
+    .cg-strip { grid-template-columns: 1fr; }
+    .cg-feat { border-right: 0; border-bottom: 1px solid rgba(99,102,241,.2); }
+    .cg-feat:last-child { border-bottom: 0; }
+    .cg-search { padding-left: 16px; }
+    .cg-search-btn { padding: 12px 18px; }
+    .cg-pop-head .ln { display: none; }
+    .cg-cta-in { justify-content: center; text-align: center; }
+    .cg-cta-left { flex-direction: column; }
   }
 `;
 
 /* ===================== PAGE ===================== */
 export default function Home() {
+  const [query, setQuery] = useState("");
+  const [dark, setDark] = useState(false);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return cards;
+    return cards.filter((c) =>
+      `${c.name} ${c.tagline} ${c.desc} ${c.keywords}`.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  const features = [
+    { icon: <IconBolt size={26} color="#fff" fill="#fff" />, bg: "linear-gradient(135deg,#6d28d9,#8b5cf6)", title: "Super Fast", text: "Get results in seconds" },
+    { icon: <IconShieldCheck size={28} color="#fff" />, bg: "linear-gradient(135deg,#16a34a,#22c55e)", title: "100% Secure", text: "Your data is always safe" },
+    { icon: <IconInfinity size={28} color="#fff" />, bg: "linear-gradient(135deg,#0ea5e9,#2563eb)", title: "Unlimited Access", text: "No limits, no worries" },
+    { icon: <IconHeart size={26} color="#fff" fill="#fff" />, bg: "linear-gradient(135deg,#ec4899,#f43f5e)", title: "Loved by Millions", text: "Join our growing community" },
+  ];
+
   return (
     <MantineProvider theme={theme} forceColorScheme="dark">
       <style>{css}</style>
 
-      <div className="page">
-        {/* decorative waves */}
-        <svg className="wave wave-left" viewBox="0 0 600 300" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7c3aed" stopOpacity=".85" />
-              <stop offset="1" stopColor="#2563eb" stopOpacity=".1" />
-            </linearGradient>
-          </defs>
-          <path d="M0 50 C120 20 220 130 330 95 C400 72 435 25 475 0 L0 0 Z" fill="url(#wl)" />
-          <path d="M0 125 C100 60 230 195 350 122 C410 86 452 40 482 0" stroke="#a78bfa" strokeWidth="2.5" fill="none" opacity=".85" />
-          <path d="M0 165 C110 100 240 232 372 152 C432 114 472 60 502 0" stroke="#6366f1" strokeWidth="1.5" fill="none" opacity=".5" />
-        </svg>
+      <div className={`cg-page ${dark ? "dark" : ""}`} id="home">
+        {/* ================= HERO ================= */}
+        <section className="cg-hero">
+          <svg className="cg-swoosh l" viewBox="0 0 600 300" fill="none">
+            <path d="M0 250 C120 180 240 300 360 220 C440 165 500 120 600 150" stroke="#a78bfa" strokeWidth="3" opacity=".8" />
+            <path d="M0 280 C130 215 250 320 380 250 C450 210 520 170 600 190" stroke="#6366f1" strokeWidth="2" opacity=".5" />
+          </svg>
+          <svg className="cg-swoosh r" viewBox="0 0 600 300" fill="none">
+            <path d="M0 40 C120 10 230 140 340 100 C410 74 440 28 480 0" stroke="#38bdf8" strokeWidth="3" opacity=".8" />
+            <path d="M0 90 C110 50 240 170 360 120 C420 94 460 50 500 10" stroke="#3b82f6" strokeWidth="2" opacity=".5" />
+          </svg>
 
-        <svg className="wave wave-right" viewBox="0 0 600 300" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="wr" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#2563eb" stopOpacity=".85" />
-              <stop offset="1" stopColor="#22d3ee" stopOpacity=".1" />
-            </linearGradient>
-          </defs>
-          <path d="M0 40 C120 15 230 140 340 100 C410 74 440 28 480 0 L0 0 Z" fill="url(#wr)" />
-          <path d="M0 120 C100 55 230 190 350 118 C410 84 452 40 482 0" stroke="#38bdf8" strokeWidth="2.5" fill="none" opacity=".85" />
-          <path d="M0 160 C110 98 240 228 372 150 C432 112 472 58 502 0" stroke="#3b82f6" strokeWidth="1.5" fill="none" opacity=".5" />
-        </svg>
-        <div className="dots" />
+          <Container size={1280} px="md" style={{ position: "relative", zIndex: 2 }}>
+            {/* NAVBAR */}
+            <nav className="cg-nav">
+              <a href="#home" className="cg-logo">
+                
+                <span className="cg-logo-text">
+                  ClaudeGPT<span className="grad-ai">AI</span>
+                </span>
+              </a>
 
-        <Container size={1240} px="md" style={{ position: "relative", zIndex: 1 }}>
-          {/* Header */}
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <span className="pill-badge">
-             
-              Free AI Tools
-            </span>
-          </div>
+              <div className="cg-menu">
+                <a href="#home" className="cg-nav-item active">
+                  <IconHome size={20} /> Home
+                </a>
 
-          <Title order={1} className="main-title">
-            cLAUDE <span className="grad-title">GPTAI</span>
-          </Title>
-          <Text className="sub-title">
-            Powerful AI tools to boost your productivity, creativity and work smarter.
-          </Text>
+                <Menu trigger="hover" openDelay={80} closeDelay={150} withinPortal>
+                  <Menu.Target>
+                    <button type="button" className="cg-nav-item">
+                      <IconStar size={20} /> Tools <IconChevronDown size={16} />
+                    </button>
+                  </Menu.Target>
+                  <Menu.Dropdown>
+                    {cards.map((c) => (
+                      <Menu.Item
+                        key={c.id}
+                        component="a"
+                        href={c.href}
+                        
+                        rel="noopener noreferrer"
+                      >
+                        {c.name}
+                      </Menu.Item>
+                    ))}
+                  </Menu.Dropdown>
+                </Menu>
 
-          <div className="sep">
-            <i />
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="#22d3ee" style={{ filter: "drop-shadow(0 0 8px #22d3ee)" }}>
-              <path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" />
-            </svg>
-            <i />
-          </div>
+                <a href="#features" className="cg-nav-item">
+                   Features
+                </a>
+                <a href="#" className="cg-nav-item">
+                   Pricing
+                </a>
+                <a href="https://www.fastzlive.com/" className="cg-nav-item">
+                   Blog
+                </a>
+                <a href="#" className="cg-nav-item">
+                   Contact
+                </a>
+              </div>
 
-          {/* 4 Cards */}
-          <SimpleGrid cols={{ base: 1, lg: 2 }} spacing={{ base: "lg", lg: 30 }} verticalSpacing={{ base: "lg", lg: 30 }}>
-            {cards.map((c) => (
-              <div key={c.id} className="ai-card" style={c.vars as CSSProperties}>
-                <div className="ai-top">
-                  <div className="ai-logo">{c.logo}</div>
-                  <div className="ai-divider" />
-                  <div className="ai-info">
-                    <div className={`ai-title ${c.italic ? "italic" : ""}`}>{c.title}</div>
-                    <div className="ai-tagline">{c.tagline}</div>
-                    <div className="ai-desc">{c.desc}</div>
-                  </div>
+              <div className="cg-nav-right">
+               
+                
+              </div>
+            </nav>
+
+            {/* HERO CONTENT */}
+            <div className="cg-hero-grid">
+              <div>
+                <span className="cg-badge">
+                 
+                  Next-Gen AI Platform
+                </span>
+
+                <Title order={1} className="cg-title">
+                  ClaudeGPT<span className="grad-ai">AI</span>
+                </Title>
+
+                <Text className="cg-sub">
+                  Powerful AI Tools to Boost Your Productivity, Creativity and <em>Work Smarter</em>.
+                </Text>
+
+                <div className="cg-checks">
+                  {["Fast", "Secure", "Easy to Use", "100% Free"].map((t) => (
+                    <span key={t} className="cg-check">
+                      <i>
+                        <IconCheck size={17} color="#fff" stroke={3.5} />
+                      </i>
+                      {t}
+                    </span>
+                  ))}
                 </div>
 
-                <div className="ai-bottom">
-                  <div className="chips">
-                    {c.chips.map((chip) => (
-                      <span key={chip.label} className="chip">
-                        {chip.icon}
-                        {chip.label}
-                      </span>
-                    ))}
-                  </div>
-
-                  <UnstyledButton component="a" href={c.href}  rel="noopener noreferrer" className="open-btn">
-                    {c.btnLogo}
-                    Open Tool
-                    <IconArrowRight size={20} stroke={2.5} />
+                <div className="cg-btns">
+                  <UnstyledButton component="a" href="#tools" className="cg-btn-primary">
+                    <IconRocket size={24} /> Explore All Tools <IconArrowRight size={20} stroke={2.5} />
+                  </UnstyledButton>
+                  <UnstyledButton component="a" href={DEMO_URL} className="cg-btn-ghost">
+                    <IconPlayerPlayFilled size={20} /> Watch Demo
                   </UnstyledButton>
                 </div>
               </div>
-            ))}
-          </SimpleGrid>
 
-          {/* Footer bar */}
-          <div className="footer-bar">
-            <IconChevronsRight className="chev" size={44} stroke={3} color="#a855f7" />
-            <span className="line" />
-            <UnstyledButton component="a" href="#" className="explore">
-              
-              Explore More AI Tools
-              
-            </UnstyledButton>
-            <span className="line r" />
-            <IconChevronsLeft className="chev" size={44} stroke={3} color="#3b82f6" />
+              <div className="cg-visual">
+                <div className="cg-think">
+                  Think Bigger...
+                  <span>Create Better...</span>
+                  <svg width="190" height="14" viewBox="0 0 190 14" fill="none">
+                    <path d="M2 10 C50 2 120 2 188 6" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <Robot />
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* ================= SEARCH ================= */}
+        <div className="cg-search-wrap">
+          <div className="cg-search">
+            <IconSearch size={26} color="#4f46e5" />
+            <input
+              type="text"
+              placeholder="Search AI Tools... (e.g. Lumexaz, Jarvis, Chatbot)"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search AI tools"
+            />
+            <a href="#tools" className="cg-search-btn">
+              Search <IconArrowRight size={18} stroke={2.5} />
+            </a>
+          </div>
+        </div>
+
+        <Container size={1280} px="md">
+          {/* ================= FEATURE STRIP ================= */}
+          <div className="cg-strip" id="features">
+            {features.map((f) => (
+              <div key={f.title} className="cg-feat">
+                <div className="cg-feat-ico" style={{ background: f.bg }}>
+                  {f.icon}
+                </div>
+                <div>
+                  <b>{f.title}</b>
+                  <small>{f.text}</small>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* ================= POPULAR TOOLS ================= */}
+          <div id="tools" style={{ scrollMarginTop: 20 }}>
+            <div className="cg-pop-head">
+              <span className="ln" />
+              <h2 className="cg-pop-title">
+                {/* <IconStar size={38} color="#f59e0b" fill="#f59e0b" /> */}
+                <span>
+                  Popular <span className="g-purple">AI Tools</span>
+                </span>
+              </h2>
+              <span className="ln r" />
+            </div>
+            <p className="cg-pop-sub">Explore our most popular AI tools and start creating today!</p>
+
+            {filtered.length === 0 ? (
+              <div className="cg-empty">Koi tool nahi mila. Dusra keyword try karo.</div>
+            ) : (
+              <SimpleGrid
+                cols={{ base: 1, sm: 2, lg: 4 }}
+                spacing={{ base: "md", lg: 22 }}
+                verticalSpacing={{ base: "md", lg: 22 }}
+              >
+                {filtered.map((c) => (
+                  <div key={c.id} className="cg-card" style={c.vars as CSSProperties}>
+                    <div>
+                      <div className="cg-card-top">
+                        <div className="cg-card-logo">{c.logo}</div>
+                        <div>
+                          <div className="cg-card-title">{c.title}</div>
+                          <div className="cg-card-tag">{c.tagline}</div>
+                        </div>
+                      </div>
+                      <div className="cg-card-desc">{c.desc}</div>
+                    </div>
+
+                    <div className="cg-card-bottom">
+                      <div className="cg-card-big">{c.bigLogo}</div>
+                      <UnstyledButton
+                        component="a"
+                        href={c.href}
+                        
+                        rel="noopener noreferrer"
+                        className="cg-open"
+                      >
+                        Open Tool <IconArrowRight size={18} stroke={2.5} />
+                      </UnstyledButton>
+                    </div>
+                  </div>
+                ))}
+              </SimpleGrid>
+            )}
           </div>
         </Container>
+
+        {/* ================= CTA BANNER ================= */}
+        <section className="cg-cta">
+          <Container size={1280} px="md">
+            <div className="cg-cta-in">
+              <div className="cg-cta-left">
+                
+                <div>
+                  <h3>Start Exploring Our AI Tools Today!</h3>
+                  <p>Unlock the power of AI and take your creativity to the next level.</p>
+                </div>
+              </div>
+
+              <UnstyledButton component="a" href="#tools" className="cg-yellow">
+                Get Started Free 
+              </UnstyledButton>
+
+              <div className="cg-why">
+                <h4>
+                  <IconDiamond size={20} color="#22d3ee" fill="#22d3ee" /> Why Choose ClaudeGPTAI?
+                </h4>
+                <div className="cg-why-row">
+                  <div className="cg-why-item">
+                    <IconShieldCheck size={32} color="#22c55e" />
+                    <span>
+                      Trusted
+                      <br />& Secure
+                    </span>
+                  </div>
+                  <div className="cg-why-item">
+                    <IconHeadset size={32} color="#38bdf8" />
+                    <span>
+                      24/7
+                      <br />
+                      Support
+                    </span>
+                  </div>
+                  <div className="cg-why-item">
+                    <IconBolt size={32} color="#facc15" fill="#facc15" />
+                    <span>
+                      Always
+                      <br />
+                      Free
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        
       </div>
     </MantineProvider>
   );
