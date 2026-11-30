@@ -571,7 +571,7 @@ export default function Home() {
               <a href="#home" className="cg-logo">
                 
                 <span className="cg-logo-text">
-                  ClaudeGPT<span className="grad-ai">AI</span>
+                  Lumexaz<span className="grad-ai">AI</span>
                 </span>
               </a>
 
@@ -624,13 +624,10 @@ export default function Home() {
             {/* HERO CONTENT */}
             <div className="cg-hero-grid">
               <div>
-                <span className="cg-badge">
-                 
-                  Next-Gen AI Platform
-                </span>
+                
 
                 <Title order={1} className="cg-title">
-                  ClaudeGPT<span className="grad-ai">AI</span>
+                  Lumexaz<span className="grad-ai">AI</span>
                 </Title>
 
                 <Text className="cg-sub">
@@ -648,14 +645,7 @@ export default function Home() {
                   ))}
                 </div>
 
-                <div className="cg-btns">
-                  <UnstyledButton component="a" href="#tools" className="cg-btn-primary">
-                    <IconRocket size={24} /> Explore All Tools <IconArrowRight size={20} stroke={2.5} />
-                  </UnstyledButton>
-                  <UnstyledButton component="a" href={DEMO_URL} className="cg-btn-ghost">
-                    <IconPlayerPlayFilled size={20} /> Watch Demo
-                  </UnstyledButton>
-                </div>
+                
               </div>
 
               <div className="cg-visual">
@@ -771,13 +761,11 @@ export default function Home() {
                 </div>
               </div>
 
-              <UnstyledButton component="a" href="#tools" className="cg-yellow">
-                Get Started Free 
-              </UnstyledButton>
+             
 
               <div className="cg-why">
                 <h4>
-                  <IconDiamond size={20} color="#22d3ee" fill="#22d3ee" /> Why Choose ClaudeGPTAI?
+                  <IconDiamond size={20} color="#22d3ee" fill="#22d3ee" /> Why Choose LumexazAI?
                 </h4>
                 <div className="cg-why-row">
                   <div className="cg-why-item">
