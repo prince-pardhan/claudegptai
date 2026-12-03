@@ -631,8 +631,23 @@ export default function Home() {
                 </Title>
 
                 <Text className="cg-sub">
-                  Powerful AI Tools to Boost Your Productivity, Creativity and <em>Work Smarter</em>.
-                </Text>
+                  Powerful AI Tools to Boost Your Productivity, Creativity and <em>Work Smarter </em>.
+                </Text> <br />
+
+                <Text
+  style={{
+    fontSize: "40px",
+    fontWeight: 900,
+    lineHeight: 1.5,
+    letterSpacing: "1.5px",
+    fontFamily: "Arial, sans-serif",
+    color: "#00D4FF",
+    textShadow: "0 0 12px rgba(0, 212, 255, 0.45)",
+  }}
+>
+(with jarvis)  
+ 
+</Text>
 
                 <div className="cg-checks">
                   {["Fast", "Secure", "Easy to Use", "100% Free"].map((t) => (
@@ -756,8 +771,8 @@ export default function Home() {
               <div className="cg-cta-left">
                 
                 <div>
-                  <h3>Start Exploring Our AI Tools Today!</h3>
-                  <p>Unlock the power of AI and take your creativity to the next level.</p>
+                  <h3>Free ai 4 Tools</h3>
+                 
                 </div>
               </div>
 
@@ -765,18 +780,18 @@ export default function Home() {
 
               <div className="cg-why">
                 <h4>
-                  <IconDiamond size={20} color="#22d3ee" fill="#22d3ee" /> Why Choose LumexazAI?
+                   Why Choose LumexazAI?  
                 </h4>
                 <div className="cg-why-row">
                   <div className="cg-why-item">
-                    <IconShieldCheck size={32} color="#22c55e" />
+                    
                     <span>
                       Trusted
                       <br />& Secure
                     </span>
                   </div>
                   <div className="cg-why-item">
-                    <IconHeadset size={32} color="#38bdf8" />
+                    
                     <span>
                       24/7
                       <br />
@@ -784,7 +799,7 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="cg-why-item">
-                    <IconBolt size={32} color="#facc15" fill="#facc15" />
+                    {/* <IconBolt size={32} color="#facc15" fill="#facc15" /> */}
                     <span>
                       Always
                       <br />
