@@ -63,7 +63,7 @@ export const metadata: Metadata = {
       "Read the latest breaking news, India news, world news, politics, business, technology, sports and local updates on Fastzlive.",
     images: [
       {
-        url: "/fastz.png",
+        url: "/zx.png",
         width: 512,
         height: 512,
         alt: "fastz",
@@ -80,9 +80,9 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/fastz.png",
-    shortcut: "/fastz.png",
-    apple: "/fastz.png",
+    icon: "/zx.png",
+    shortcut: "/zx.png",
+    apple: "/zx.png",
   },
 
   category: "news",
