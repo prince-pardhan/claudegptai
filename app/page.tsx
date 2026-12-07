@@ -1107,12 +1107,12 @@ export default function Home() {
         <section className="hero">
           <Container size={1140} px="md">
             <div className="hero-grid">
-              <div>
+              <div>   
                 <div className="badge">
                   
                   4 Powerful AI Tools • 100% Free
                 </div>
-
+  
                 <Title order={1} className="hero-title">
                   Parsanal<span className="grad">AI</span>
                 </Title>
@@ -1270,9 +1270,7 @@ export default function Home() {
           </Container>
         </section>
 
-        <div className="footer">
-          © {new Date().getFullYear()} Parsanal AI. All rights reserved.
-        </div>
+       
       </div>
     </MantineProvider>
   );
